@@ -1,0 +1,8 @@
+{
+  "name": "Saving Analyst",
+  "short_name": "SavingAnalyst",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#38a2ff",
+  "background_color": "#f7f7f7"
+}
