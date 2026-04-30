@@ -15,3 +15,17 @@ export function formatMonthYear(timestamp) {
 export function formatDate(timestamp) {
   return dateFmt.format(new Date(timestamp));
 }
+
+import { numberLocale } from '../state/store.js';
+
+function getNumberFmt() {
+  return new Intl.NumberFormat(numberLocale.value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+export function formatEUR(amount) {
+  return getNumberFmt().format(amount) + ' EUR';
+}
+
+export function formatNumber(amount) {
+  return getNumberFmt().format(amount);
+}

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'preact/hooks';
 import { filters, totalTransactionCount, categoryList, refreshCategoryList, currentBalance, otherSavingsBalance, savingGoal, interestRate } from '../../state/store.js';
 import { parseSparkasseCSV } from '../../lib/csv-parser.js';
+import { formatEUR } from '../../lib/dates.js';
 import { mergeCSV, clear, getAll, markCategoryAsSaving } from '../../db/transactions.js';
 import { exportMappings, importMappings } from '../../lib/mapping-io.js';
 import { TransactionClassifier } from '../../lib/classifier.js';
@@ -72,10 +73,6 @@ export function TransactionControls({ onReload }) {
     onReload();
   }
 
-  function formatAmount(amount) {
-    return amount.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' EUR';
-  }
-
   // Hidden file input shared across both views
   const csvInput = (
     <input
@@ -106,7 +103,7 @@ export function TransactionControls({ onReload }) {
               <span class="clash-date">{c.bookingDateStr}</span>
               <span class="clash-counterparty">{c.counterparty || c.transactionType}</span>
               <span class={`clash-amount ${c.amount >= 0 ? 'positive' : 'negative'}`}>
-                {formatAmount(c.amount)}
+                {formatEUR(c.amount)}
               </span>
               {c.purpose && <span class="clash-purpose">{c.purpose}</span>}
             </div>

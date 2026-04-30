@@ -37,7 +37,7 @@ export function calculateMonthlyBreakdown(transactions) {
 
 export function summarize(monthData, currentSavings, savingGoal) {
   if (monthData.length === 0) {
-    return { totalSaving: '0.00', averageSaving: '0.00', percentSaved: '0.0', totalTransferred: 0 };
+    return { totalSaving: 0, averageSaving: 0, percentSaved: 0, totalTransferred: 0 };
   }
   let totalSaving = 0;
   let totalTransferred = 0;
@@ -50,9 +50,9 @@ export function summarize(monthData, currentSavings, savingGoal) {
     ? ((currentSavings + totalTransferred) / savingGoal) * 100
     : 0;
   return {
-    totalSaving: totalSaving.toFixed(2),
-    averageSaving: averageSaving.toFixed(2),
-    percentSaved: percentSaved.toFixed(1),
+    totalSaving,
+    averageSaving,
+    percentSaved,
     totalTransferred
   };
 }

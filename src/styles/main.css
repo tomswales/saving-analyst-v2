@@ -836,6 +836,70 @@ input[type="range"]::-webkit-slider-thumb {
   font-size: 0.9rem;
 }
 
+/* ─── Recurring ─── */
+.stats-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.frequency-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 100px;
+  letter-spacing: 0.01em;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot.active {
+  background: var(--color-positive);
+}
+
+.status-dot.stopped {
+  background: var(--color-text-secondary);
+  opacity: 0.4;
+}
+
+.recurring-mini-list {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.recurring-mini-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.recurring-mini-row:last-child {
+  border-bottom: none;
+}
+
+.mini-date {
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-amount.positive { color: var(--color-positive); }
+.mini-amount.negative { color: var(--color-negative); }
+
 /* ─── Utility ─── */
 .hidden { display: none !important; }
 .text-center { text-align: center; }
@@ -857,6 +921,10 @@ input[type="range"]::-webkit-slider-thumb {
   }
 
   .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
 

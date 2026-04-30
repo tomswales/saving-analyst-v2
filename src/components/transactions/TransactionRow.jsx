@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { formatDate } from '../../lib/dates.js';
+import { formatDate, formatNumber } from '../../lib/dates.js';
 import { deleteOne, toggleSaving } from '../../db/transactions.js';
 import { CategoryEditor } from './CategoryEditor.jsx';
 
@@ -27,7 +27,7 @@ export function TransactionRow({ transaction: t, onReload }) {
         </div>
         <div class="tx-right">
           <span class={`amount ${isNegative ? 'negative' : 'positive'}`}>
-            {isNegative ? '' : '+'}{t.amount.toFixed(2)} {t.currency}
+            {isNegative ? '' : '+'}{formatNumber(t.amount)} {t.currency}
           </span>
           <span class="date">{formatDate(t.bookingDate)}</span>
         </div>
@@ -69,7 +69,7 @@ export function TransactionRow({ transaction: t, onReload }) {
             </div>
             <div class="detail-item">
               <span class="detail-label">Amount</span>
-              <span class={`detail-value ${isNegative ? 'negative' : 'positive'}`}>{t.amount.toFixed(2)} {t.currency}</span>
+              <span class={`detail-value ${isNegative ? 'negative' : 'positive'}`}>{formatNumber(t.amount)} {t.currency}</span>
             </div>
             <div class="detail-item">
               <span class="detail-label">Reference</span>

@@ -21,6 +21,7 @@ export const interestRate = signal(0);
 export const transactions = signal([]);
 export const totalTransactionCount = signal(0);
 export const categoryList = signal([]);
+export const numberLocale = signal('de-DE');
 
 export async function initStore() {
   const settings = await getAllSettings();
@@ -28,6 +29,7 @@ export async function initStore() {
   otherSavingsBalance.value = settings.otherSavingsBalance ?? 0;
   savingGoal.value = settings.savingGoal ?? 0;
   interestRate.value = settings.interestRate ?? 0;
+  numberLocale.value = settings.numberLocale ?? 'de-DE';
   totalTransactionCount.value = await count();
   await refreshCategoryList();
 }
