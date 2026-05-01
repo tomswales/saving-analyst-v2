@@ -65,7 +65,7 @@ Output goes to `docs/` for GitHub Pages. This also runs automatically on every g
 
 ## Usage
 
-This only works for Sparkasse Germany online banking.
+This only works for Sparkasse Germany online banking. It may work for other banks using the same CSV format, but not tested.
 
 1. Login to Sparkasse Online-Banking
 2. Go to "Online-Banking Startseite"
